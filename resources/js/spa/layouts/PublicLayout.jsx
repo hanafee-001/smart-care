@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { Home, Info, LogIn, Mail, Menu, X } from "lucide-react";
+import { Bot, Home, Info, LogIn, Mail, Menu, X } from "lucide-react";
 
 const LOGO = "/images/yvc.png";
 
@@ -22,6 +22,13 @@ export default function PublicLayout() {
         //     icon: Info,
         //     active: false,
         // },
+        {
+            label: "ผู้ช่วยอัจฉริยะ",
+            href: "/robot/kiosk",
+            icon: Bot,
+            external: true,
+            active: false,
+        },
         {
             label: "ติดต่อเรา",
             href: "/contact",
@@ -71,6 +78,7 @@ export default function PublicLayout() {
                                     <Link
                                         key={item.label}
                                         to={item.href}
+                                        reloadDocument={item.external === true}
                                         className={`relative inline-flex items-center gap-2 px-1 py-3 text-base font-bold transition ${
                                             item.active
                                                 ? "text-violet-700"
@@ -128,6 +136,7 @@ export default function PublicLayout() {
                                         <Link
                                             key={item.label}
                                             to={item.href}
+                                            reloadDocument={item.external === true}
                                             onClick={closeMenu}
                                             className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-bold transition ${
                                                 item.active

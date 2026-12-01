@@ -1,6 +1,6 @@
 import {
+    Bot as IconBot,
     LayoutDashboard as DashboardIcon,
-    Bot as RobotIcon,
     CalendarCheck as AttendanceIcon,
     ShieldCheck as AdminIcon,
     UsersRound as IconStudents,
@@ -28,6 +28,14 @@ export const userSidebarMenu = [
                 permission: "spa-dashboard.view",
             },
             {
+                label: "ผู้ช่วยอัจฉริยะ",
+                href: "/robot/kiosk",
+                icon: IconBot,
+                color: "text-violet-600",
+                permission: null,
+                external: true,
+            },
+            {
                 label: "การแจ้งเตือน",
                 href: "/notifications",
                 icon: IconBell,
@@ -35,18 +43,6 @@ export const userSidebarMenu = [
                 permission: null,
             },
         ],
-    },
-    {
-        key: "robot",
-        label: "Smart Care Robot",
-        items: [{
-            label: "Robot Dashboard",
-            href: "/admin/robot/dashboard",
-            icon: RobotIcon,
-            color: "text-indigo-500",
-            permission: "robot.dashboard.view",
-            external: true,
-        }],
     },
     {
         key: "teacher",
