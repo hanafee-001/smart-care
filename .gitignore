@@ -46,7 +46,6 @@ Thumbs.db
 !/storage/app/public/.gitignore
 
 /public/uploads/
-/public/build/
 /public/documents/
 
 # Database backups

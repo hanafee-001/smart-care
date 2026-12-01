@@ -19,7 +19,9 @@ final class RobotAiLabTest extends TestCase
         config(['cache.default'=>'array','permission.cache.store'=>'array','session.driver'=>'array','robot_ai.enabled'=>false,'robot_ai.provider'=>'openai','robot_ai.native_tools'=>false]);app(PermissionRegistrar::class)->forgetCachedPermissions();$this->withoutVite();
         Schema::create('users',function(Blueprint $t){$t->id();$t->string('name');$t->string('username');$t->string('email')->nullable();$t->string('password');$t->timestamps();});
         foreach(['create_permission_tables','add_display_fields_to_roles_table','add_display_and_group_to_permissions_table','create_robot_knowledge_items_table','add_robot_knowledge_management_fields'] as $suffix){$files=glob(database_path('migrations/*_'.$suffix.'.php'))?:[];$this->assertCount(1,$files);(require $files[0])->up();}
-        Http::fake();
+        // Do not install a catch-all fake before the test-specific stubs.
+        Http::fake([]);
+        Http::preventStrayRequests();
     }
     private function actor(bool $permission=true,string $role='programmer'):User{
         $u=User::create(['name'=>'Fixture','username'=>'fixture-'.uniqid(),'password'=>'unused']);$u->assignRole(Role::findOrCreate($role,'web'));if($permission)$u->givePermissionTo(Permission::findOrCreate('robot.ai-lab.use','web'));return $u;
@@ -35,7 +37,7 @@ final class RobotAiLabTest extends TestCase
     public function test_draft_internal_and_future_excluded():void {$this->item(['status'=>'draft']);$this->item(['visibility'=>'internal']);$this->item(['published_at'=>now()->addDay()]);$this->item(['reviewed_at'=>null]);$r=app(RobotAiService::class)->answer('การสมัครนักศึกษาใหม่');$this->assertSame('no_match',$r['mode']);}
     public function test_private_handoff_has_no_evidence():void {$this->item();$r=app(RobotAiService::class)->answer('ผมขาดเรียนกี่ครั้ง',true);$this->assertSame('private_handoff',$r['mode']);$this->assertSame([],$r['sources']);Http::assertNothingSent();}
     public function test_withdrawal_is_immediate():void {$id=$this->item();$ai=app(RobotAiService::class);$this->assertSame('local_retrieval',$ai->answer('การสมัครนักศึกษาใหม่')['mode']);DB::table('robot_knowledge_items')->where('id',$id)->update(['status'=>'draft']);$this->assertSame('no_match',$ai->answer('การสมัครนักศึกษาใหม่')['mode']);}
-    public function test_provider_failure_falls_back():void {$this->item();config(['robot_ai.enabled'=>true,'robot_ai.api_key'=>'fixture-key','robot_ai.model'=>'fixture-model']);Http::fake(['api.openai.com/*'=>Http::response([],503)]);$r=app(RobotAiService::class)->answer('การสมัครนักศึกษาใหม่',true);$this->assertSame('local_fallback',$r['mode']);Http::assertSentCount(1);}
+    public function test_provider_failure_falls_back():void {$this->item();config(['robot_ai.enabled'=>true,'robot_ai.api_key'=>'fixture-key','robot_ai.model'=>'fixture-model']);Http::fake(['api.openai.com/*'=>Http::response([],503)]);$r=app(RobotAiService::class)->answer('การสมัครนักศึกษาใหม่',true);$this->assertSame('local_fallback',$r['mode']);Http::assertSentCount(1);$this->assertSame(503,Http::recorded()->first()[1]->status());}
     public function test_thai_vector_similarity():void {$s=app(PublicKnowledgeRetrieval::class);$v=$s->vector('สมัครเรียน');$this->assertEqualsWithDelta(1,$s->similarity($v,$v),0.001);$this->assertSame(0.0,$s->similarity($v,[]));}
     public function test_thai_catalog_listing_without_title_match():void
     {
@@ -151,6 +153,7 @@ final class RobotAiLabTest extends TestCase
         Http::fake(['api.openai.com/*'=>Http::response(['error'=>['code'=>'credit_balance_exhausted']],429),'api.groq.com/*'=>Http::response(['model'=>'actual-fixture','choices'=>[['message'=>['content'=>'สมัครที่งานทะเบียน']]]])]);
         $ai=app(RobotAiService::class);$r=$ai->answer('การสมัครนักศึกษาใหม่',true);$this->assertSame('groq',$r['summary_provider']);$this->assertSame('actual-fixture',$r['summary_model']);
         $ai->answer('การสมัครนักศึกษาใหม่',true);Http::assertSentCount(3);
+        $this->assertSame([429,200,200],Http::recorded()->map(fn($pair)=>$pair[1]->status())->all());
     }
     public function test_disabled_profiles_never_send_even_with_env_key():void
     {

@@ -1,0 +1,39 @@
+{
+  "_client-91448eb2.js": {
+    "file": "assets/client-91448eb2.js"
+  },
+  "node_modules/pdfjs-dist/build/pdf.worker.min.mjs": {
+    "file": "assets/pdf.worker.min-1baa1844.mjs",
+    "src": "node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-10fe6cdc.css",
+    "src": "resources/js/admin/app.css"
+  },
+  "resources/js/admin/app.css": {
+    "file": "assets/app-10fe6cdc.css",
+    "src": "resources/js/admin/app.css"
+  },
+  "resources/js/admin/app.jsx": {
+    "css": [
+      "assets/app-10fe6cdc.css"
+    ],
+    "file": "assets/app-72dffd2e.js",
+    "imports": [
+      "_client-91448eb2.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/admin/app.jsx"
+  },
+  "resources/js/app.jsx": {
+    "assets": [
+      "assets/pdf.worker.min-1baa1844.mjs"
+    ],
+    "file": "assets/app-7ffe5cff.js",
+    "imports": [
+      "_client-91448eb2.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/app.jsx"
+  }
+}
