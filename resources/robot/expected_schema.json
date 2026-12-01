@@ -1,0 +1,3567 @@
+{
+  "database": "smart_care_robot_db",
+  "report_generated_at": "2026-11-23T23:28:54+07:00",
+  "tables": {
+    "_subjects": {
+      "columns": {
+        "allow_cross_department": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "credit": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "department_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "education_level_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_general": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name_en": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "name_th": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "practice_hours": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "short_name_en": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "short_name_th": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "status": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "subject_code": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "subject_type": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "theory_hours": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "academic_calendar_events": {
+      "columns": {
+        "academic_term_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "affects_class_attendance": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "affects_morning_assembly": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "created_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "event_date": {
+          "type": "date",
+          "nullable": false
+        },
+        "event_type": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "is_school_day": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "title": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "academic_term_id",
+          "ref_table": "academic_terms",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "created_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        }
+      ]
+    },
+    "academic_terms": {
+      "columns": {
+        "academic_year_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "end_date": {
+          "type": "date",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "is_current": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "period_duration_minutes": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "period_start_time": {
+          "type": "time",
+          "nullable": true
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true
+        },
+        "term": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "academic_year_id",
+          "ref_table": "academic_years",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "academic_years": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name_en": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "name_th": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "attendance_records": {
+      "columns": {
+        "attendance_session_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "attendance_status": {
+          "type": "enum('present','late','personal_leave','sick_leave','absent')",
+          "nullable": false
+        },
+        "checkin_time": {
+          "type": "time",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "remark": {
+          "type": "text",
+          "nullable": true
+        },
+        "student_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "attendance_session_id",
+          "ref_table": "attendance_sessions",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "student_id",
+          "ref_table": "students",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "attendance_sessions": {
+      "columns": {
+        "academic_term_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "class_schedule_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "created_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "ended_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "locked_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "period_end": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "period_start": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "remark": {
+          "type": "text",
+          "nullable": true
+        },
+        "session_date": {
+          "type": "date",
+          "nullable": false
+        },
+        "started_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "status": {
+          "type": "enum('draft','submitted','locked')",
+          "nullable": false
+        },
+        "student_group_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "subject_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "submitted_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "teacher_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "updated_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "academic_term_id",
+          "ref_table": "academic_terms",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "class_schedule_id",
+          "ref_table": "class_schedules",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "created_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "student_group_id",
+          "ref_table": "student_groups",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "subject_id",
+          "ref_table": "subjects",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "teacher_id",
+          "ref_table": "teachers",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "updated_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        }
+      ]
+    },
+    "class_schedule_student_groups": {
+      "columns": {
+        "class_schedule_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "student_group_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "class_schedule_id",
+          "ref_table": "class_schedules",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "student_group_id",
+          "ref_table": "student_groups",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "class_schedules": {
+      "columns": {
+        "academic_term_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "day_of_week": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "period_end": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "period_start": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "room": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "status": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "subject_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "teacher_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "academic_term_id",
+          "ref_table": "academic_terms",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "subject_id",
+          "ref_table": "subjects",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "teacher_id",
+          "ref_table": "teachers",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "departments": {
+      "columns": {
+        "code": {
+          "type": "varchar(20)",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "email": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name_en": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "name_th": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "phone": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "short_name_en": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "short_name_th": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "education_levels": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name_en": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "name_th": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "short_name_en": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "short_name_th": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "sort_order": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "enrollment_statuses": {
+      "columns": {
+        "code": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "color": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name_en": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "name_th": {
+          "type": "varchar(100)",
+          "nullable": false
+        },
+        "sort_order": {
+          "type": "int",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "enrollment_types": {
+      "columns": {
+        "code": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "color": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name_en": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "name_th": {
+          "type": "varchar(100)",
+          "nullable": false
+        },
+        "sort_order": {
+          "type": "int",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "executive_divisions": {
+      "columns": {
+        "code": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name_en": {
+          "type": "varchar(150)",
+          "nullable": true
+        },
+        "name_th": {
+          "type": "varchar(150)",
+          "nullable": false
+        },
+        "short_name_th": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "sort_order": {
+          "type": "int",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "executive_positions": {
+      "columns": {
+        "code": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "level": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "name_en": {
+          "type": "varchar(150)",
+          "nullable": true
+        },
+        "name_th": {
+          "type": "varchar(150)",
+          "nullable": false
+        },
+        "sort_order": {
+          "type": "int",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "executives": {
+      "columns": {
+        "citizen_id": {
+          "type": "varchar(13)",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "email": {
+          "type": "varchar(150)",
+          "nullable": true
+        },
+        "executive_division_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "executive_position_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "first_name": {
+          "type": "varchar(100)",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "last_name": {
+          "type": "varchar(100)",
+          "nullable": false
+        },
+        "phone": {
+          "type": "varchar(30)",
+          "nullable": true
+        },
+        "prefix": {
+          "type": "varchar(30)",
+          "nullable": true
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "user_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "executive_division_id",
+          "ref_table": "executive_divisions",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "executive_position_id",
+          "ref_table": "executive_positions",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "user_id",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        }
+      ]
+    },
+    "failed_jobs": {
+      "columns": {
+        "connection": {
+          "type": "text",
+          "nullable": false
+        },
+        "exception": {
+          "type": "longtext",
+          "nullable": false
+        },
+        "failed_at": {
+          "type": "timestamp",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "payload": {
+          "type": "longtext",
+          "nullable": false
+        },
+        "queue": {
+          "type": "text",
+          "nullable": false
+        },
+        "uuid": {
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      },
+      "foreign_keys": []
+    },
+    "guardian_student": {
+      "columns": {
+        "can_receive_notification": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "guardian_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_primary": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "relationship": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "student_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "guardian_id",
+          "ref_table": "guardians",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "student_id",
+          "ref_table": "students",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "guardians": {
+      "columns": {
+        "address": {
+          "type": "text",
+          "nullable": true
+        },
+        "citizen_id": {
+          "type": "varchar(13)",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "custom_prefix": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "email": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "first_name": {
+          "type": "varchar(100)",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "last_name": {
+          "type": "varchar(100)",
+          "nullable": false
+        },
+        "line_id": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "name_prefix_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "occupation": {
+          "type": "varchar(150)",
+          "nullable": true
+        },
+        "phone": {
+          "type": "varchar(30)",
+          "nullable": true
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "user_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "name_prefix_id",
+          "ref_table": "name_prefixes",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "user_id",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        }
+      ]
+    },
+    "migrations": {
+      "columns": {
+        "batch": {
+          "type": "int",
+          "nullable": false
+        },
+        "id": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "migration": {
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      },
+      "foreign_keys": []
+    },
+    "model_has_permissions": {
+      "columns": {
+        "model_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "model_type": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "permission_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "permission_id",
+          "ref_table": "permissions",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "model_has_roles": {
+      "columns": {
+        "model_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "model_type": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "role_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "role_id",
+          "ref_table": "roles",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "morning_assembly_group_settings": {
+      "columns": {
+        "academic_term_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "exempt_type": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_required": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "managed_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "note": {
+          "type": "text",
+          "nullable": true
+        },
+        "student_group_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "academic_term_id",
+          "ref_table": "academic_terms",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "managed_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "student_group_id",
+          "ref_table": "student_groups",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "morning_assembly_records": {
+      "columns": {
+        "checked_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "morning_assembly_session_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "remark": {
+          "type": "text",
+          "nullable": true
+        },
+        "status": {
+          "type": "varchar(30)",
+          "nullable": true
+        },
+        "student_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "morning_assembly_session_id",
+          "ref_table": "morning_assembly_sessions",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "student_id",
+          "ref_table": "students",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "morning_assembly_sessions": {
+      "columns": {
+        "academic_term_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "created_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "locked_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "remark": {
+          "type": "text",
+          "nullable": true
+        },
+        "session_date": {
+          "type": "date",
+          "nullable": false
+        },
+        "status": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "student_group_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "submitted_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "updated_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "week_no": {
+          "type": "tinyint unsigned",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "academic_term_id",
+          "ref_table": "academic_terms",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "created_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "student_group_id",
+          "ref_table": "student_groups",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "updated_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        }
+      ]
+    },
+    "morning_assembly_student_exemptions": {
+      "columns": {
+        "academic_term_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "created_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "end_date": {
+          "type": "date",
+          "nullable": true
+        },
+        "exempt_type": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "reason": {
+          "type": "text",
+          "nullable": true
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true
+        },
+        "student_group_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "student_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "academic_term_id",
+          "ref_table": "academic_terms",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "created_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "student_group_id",
+          "ref_table": "student_groups",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "student_id",
+          "ref_table": "students",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "name_prefixes": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "gender": {
+          "type": "enum('male','female','other','all')",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name_en": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "name_th": {
+          "type": "varchar(100)",
+          "nullable": false
+        },
+        "short_name_en": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "short_name_th": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "sort_order": {
+          "type": "int",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "notification_event_logs": {
+      "columns": {
+        "academic_term_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "class_schedule_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "dedupe_strategy": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "event_date": {
+          "type": "date",
+          "nullable": true
+        },
+        "event_key": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "notification_message_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "notification_type_code": {
+          "type": "varchar(100)",
+          "nullable": false
+        },
+        "parent_message_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "payload": {
+          "type": "longtext",
+          "nullable": true
+        },
+        "rule_code": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "send_key": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "sent_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "source_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "source_type": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "student_group_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "student_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "subject_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "teacher_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "trigger_source": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "academic_term_id",
+          "ref_table": "academic_terms",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "class_schedule_id",
+          "ref_table": "class_schedules",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "notification_message_id",
+          "ref_table": "notification_messages",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "parent_message_id",
+          "ref_table": "notification_messages",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "student_group_id",
+          "ref_table": "student_groups",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "student_id",
+          "ref_table": "students",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "subject_id",
+          "ref_table": "subjects",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "teacher_id",
+          "ref_table": "teachers",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        }
+      ]
+    },
+    "notification_messages": {
+      "columns": {
+        "body": {
+          "type": "text",
+          "nullable": true
+        },
+        "channels": {
+          "type": "longtext",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "link_url": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "notification_type_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "parent_message_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "priority": {
+          "type": "varchar(20)",
+          "nullable": false
+        },
+        "scheduled_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "sender_user_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "sent_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "status": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "target_payload": {
+          "type": "longtext",
+          "nullable": true
+        },
+        "target_type": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "title": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "trigger_source": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "notification_type_id",
+          "ref_table": "notification_types",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "parent_message_id",
+          "ref_table": "notification_messages",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "sender_user_id",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        }
+      ]
+    },
+    "notification_rules": {
+      "columns": {
+        "channel": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "delay_minutes": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_enabled": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "notification_type_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "quiet_hours_end": {
+          "type": "time",
+          "nullable": true
+        },
+        "quiet_hours_start": {
+          "type": "time",
+          "nullable": true
+        },
+        "recipient_role": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "timing_type": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "notification_type_id",
+          "ref_table": "notification_types",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "notification_types": {
+      "columns": {
+        "code": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "color": {
+          "type": "varchar(30)",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "default_channels": {
+          "type": "longtext",
+          "nullable": true
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "icon": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "is_push_enabled": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name_en": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "name_th": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "push_body_template": {
+          "type": "text",
+          "nullable": true
+        },
+        "push_title_template": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "sort_order": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "notifications": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "data": {
+          "type": "longtext",
+          "nullable": false
+        },
+        "id": {
+          "type": "char(36)",
+          "nullable": false
+        },
+        "notifiable_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "notifiable_type": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "read_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "type": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "password_resets": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "email": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "token": {
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      },
+      "foreign_keys": []
+    },
+    "permissions": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "display_name_en": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "display_name_th": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "group": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "guard_name": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "name": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "sort_order": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "personal_access_tokens": {
+      "columns": {
+        "abilities": {
+          "type": "text",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "expires_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "last_used_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "name": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "token": {
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        "tokenable_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "tokenable_type": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "programs": {
+      "columns": {
+        "code": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "department_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "education_level_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name_en": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "name_th": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "short_name_en": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "short_name_th": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "department_id",
+          "ref_table": "departments",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "education_level_id",
+          "ref_table": "education_levels",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    "push_subscriptions": {
+      "columns": {
+        "auth_token": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "content_encoding": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "endpoint": {
+          "type": "varchar(500)",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "public_key": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "subscribable_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "subscribable_type": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "role_has_permissions": {
+      "columns": {
+        "permission_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "role_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "permission_id",
+          "ref_table": "permissions",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "role_id",
+          "ref_table": "roles",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "roles": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "description": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "display_name_en": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "display_name_th": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "guard_name": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "name": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "sort_order": {
+          "type": "int",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "student_enrollments": {
+      "columns": {
+        "academic_term_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "class_schedule_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "dropped_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "enrolled_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "enrollment_status_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "enrollment_type_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "remark": {
+          "type": "text",
+          "nullable": true
+        },
+        "student_group_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "student_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "subject_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "academic_term_id",
+          "ref_table": "academic_terms",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "class_schedule_id",
+          "ref_table": "class_schedules",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "enrollment_status_id",
+          "ref_table": "enrollment_statuses",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "enrollment_type_id",
+          "ref_table": "enrollment_types",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "student_group_id",
+          "ref_table": "student_groups",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "student_id",
+          "ref_table": "students",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "subject_id",
+          "ref_table": "subjects",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "student_group_advisors": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_primary": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "student_group_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "teacher_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "student_group_id",
+          "ref_table": "student_groups",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "teacher_id",
+          "ref_table": "teachers",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "student_groups": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "department_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "education_level_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "entry_academic_year_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "group_code": {
+          "type": "varchar(20)",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "program_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "room": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "status": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "department_id",
+          "ref_table": "departments",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "column": "education_level_id",
+          "ref_table": "education_levels",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "column": "entry_academic_year_id",
+          "ref_table": "academic_years",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "column": "program_id",
+          "ref_table": "programs",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    "students": {
+      "columns": {
+        "address": {
+          "type": "text",
+          "nullable": true
+        },
+        "birth_date": {
+          "type": "date",
+          "nullable": true
+        },
+        "citizen_id": {
+          "type": "varchar(13)",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "email": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "first_name": {
+          "type": "varchar(100)",
+          "nullable": false
+        },
+        "gender": {
+          "type": "enum('male','female','other')",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "last_name": {
+          "type": "varchar(100)",
+          "nullable": false
+        },
+        "phone": {
+          "type": "varchar(20)",
+          "nullable": true
+        },
+        "photo": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "prefix": {
+          "type": "varchar(20)",
+          "nullable": true
+        },
+        "status": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "student_code": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "student_group_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "user_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "student_group_id",
+          "ref_table": "student_groups",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "column": "user_id",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        }
+      ]
+    },
+    "subjects": {
+      "columns": {
+        "allow_cross_department": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "credit": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "department_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "education_level_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_general": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name_en": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "name_th": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "practice_hours": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "short_name_en": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "short_name_th": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "status": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "subject_code": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "subject_type": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "theory_hours": {
+          "type": "tinyint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "department_id",
+          "ref_table": "departments",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "education_level_id",
+          "ref_table": "education_levels",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        }
+      ]
+    },
+    "teacher_positions": {
+      "columns": {
+        "code": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "employment_group": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name_th": {
+          "type": "varchar(150)",
+          "nullable": false
+        },
+        "sort_order": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "uses_rank": {
+          "type": "tinyint(1)",
+          "nullable": false
+        }
+      },
+      "foreign_keys": []
+    },
+    "teacher_ranks": {
+      "columns": {
+        "academic_standing": {
+          "type": "varchar(150)",
+          "nullable": true
+        },
+        "code": {
+          "type": "varchar(20)",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "rank_name": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "sort_order": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    },
+    "teachers": {
+      "columns": {
+        "citizen_id": {
+          "type": "varchar(13)",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "department_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "email": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "first_name": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "last_name": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "phone": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "position": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "position_legacy": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "prefix": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "teacher_position_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "teacher_rank_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "user_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "department_id",
+          "ref_table": "departments",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "teacher_position_id",
+          "ref_table": "teacher_positions",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "column": "teacher_rank_id",
+          "ref_table": "teacher_ranks",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "column": "user_id",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        }
+      ]
+    },
+    "teaching_supervision_assignments": {
+      "columns": {
+        "assigned_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "assigned_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "cycle_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "status": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "teacher_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "team_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "assigned_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "cycle_id",
+          "ref_table": "teaching_supervision_cycles",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "column": "teacher_id",
+          "ref_table": "teachers",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "column": "team_id",
+          "ref_table": "teaching_supervision_teams",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    "teaching_supervision_cycles": {
+      "columns": {
+        "academic_term_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "created_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "evaluation_end_date": {
+          "type": "date",
+          "nullable": true
+        },
+        "evaluation_start_date": {
+          "type": "date",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "name": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "status": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "submission_end_date": {
+          "type": "date",
+          "nullable": true
+        },
+        "submission_start_date": {
+          "type": "date",
+          "nullable": true
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "updated_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "academic_term_id",
+          "ref_table": "academic_terms",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "column": "created_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "updated_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        }
+      ]
+    },
+    "teaching_supervision_evaluation_scores": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "evaluation_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "form_item_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "note": {
+          "type": "text",
+          "nullable": true
+        },
+        "score": {
+          "type": "tinyint unsigned",
+          "nullable": true
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "evaluation_id",
+          "ref_table": "teaching_supervision_evaluations",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "form_item_id",
+          "ref_table": "teaching_supervision_form_items",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    "teaching_supervision_evaluations": {
+      "columns": {
+        "cancellation_reason": {
+          "type": "text",
+          "nullable": true
+        },
+        "cancelled_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "cancelled_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "evaluator_name_snapshot": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "evaluator_role_snapshot": {
+          "type": "varchar(20)",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "reopened_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "reopened_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "status": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "submission_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "submitted_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "suggestion": {
+          "type": "text",
+          "nullable": true
+        },
+        "team_member_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "cancelled_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "reopened_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "submission_id",
+          "ref_table": "teaching_supervision_submissions",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "column": "team_member_id",
+          "ref_table": "teaching_supervision_team_members",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    "teaching_supervision_form_items": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "description": {
+          "type": "text",
+          "nullable": false
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "item_no": {
+          "type": "varchar(30)",
+          "nullable": true
+        },
+        "note_label": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "requires_note": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "section_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "sort_order": {
+          "type": "smallint unsigned",
+          "nullable": false
+        },
+        "teacher_evidence_key": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "weight": {
+          "type": "decimal(8,2)",
+          "nullable": false
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "section_id",
+          "ref_table": "teaching_supervision_form_sections",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "teaching_supervision_form_sections": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "cycle_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "sort_order": {
+          "type": "smallint unsigned",
+          "nullable": false
+        },
+        "title": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "cycle_id",
+          "ref_table": "teaching_supervision_cycles",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "teaching_supervision_submissions": {
+      "columns": {
+        "additional_note": {
+          "type": "text",
+          "nullable": true
+        },
+        "approved_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "approved_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "assignment_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "class_schedule_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "class_schedule_student_group_id": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "learning_outcomes": {
+          "type": "text",
+          "nullable": true
+        },
+        "lesson_plan_disk": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "lesson_plan_mime_type": {
+          "type": "varchar(150)",
+          "nullable": true
+        },
+        "lesson_plan_original_name": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "lesson_plan_path": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "lesson_plan_size": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "lesson_plan_uploaded_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "lesson_unit_no": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "lesson_unit_title": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "released_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "released_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "returned_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "returned_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "returned_reason": {
+          "type": "text",
+          "nullable": true
+        },
+        "status": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "submitted_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "teaching_methods": {
+          "type": "text",
+          "nullable": true
+        },
+        "teaching_tools": {
+          "type": "text",
+          "nullable": true
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "video_access_confirmed": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "video_checksum": {
+          "type": "varchar(64)",
+          "nullable": true
+        },
+        "video_disk": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "video_duration_confirmed": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "video_duration_seconds": {
+          "type": "int unsigned",
+          "nullable": true
+        },
+        "video_mime_type": {
+          "type": "varchar(150)",
+          "nullable": true
+        },
+        "video_original_name": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "video_path": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "video_provider": {
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        "video_size": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "video_source_type": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "video_uploaded_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "video_url": {
+          "type": "text",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "approved_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "assignment_id",
+          "ref_table": "teaching_supervision_assignments",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "column": "class_schedule_id",
+          "ref_table": "class_schedules",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "class_schedule_student_group_id",
+          "ref_table": "class_schedule_student_groups",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "column": "released_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "returned_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        }
+      ]
+    },
+    "teaching_supervision_team_members": {
+      "columns": {
+        "appointed_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "appointed_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "member_role": {
+          "type": "varchar(20)",
+          "nullable": false
+        },
+        "removal_reason": {
+          "type": "text",
+          "nullable": true
+        },
+        "removed_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "removed_by": {
+          "type": "bigint unsigned",
+          "nullable": true
+        },
+        "sort_order": {
+          "type": "smallint unsigned",
+          "nullable": false
+        },
+        "team_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "user_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "appointed_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "removed_by",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "column": "team_id",
+          "ref_table": "teaching_supervision_teams",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "user_id",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    "teaching_supervision_teams": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "cycle_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "description": {
+          "type": "text",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "is_active": {
+          "type": "tinyint(1)",
+          "nullable": false
+        },
+        "name": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "sort_order": {
+          "type": "smallint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "cycle_id",
+          "ref_table": "teaching_supervision_cycles",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "teaching_supervision_upload_chunks": {
+      "columns": {
+        "checksum": {
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        "chunk_index": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "path": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "size": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "upload_session_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "uploaded_at": {
+          "type": "timestamp",
+          "nullable": false
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "upload_session_id",
+          "ref_table": "teaching_supervision_upload_sessions",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    "teaching_supervision_upload_sessions": {
+      "columns": {
+        "actual_checksum": {
+          "type": "varchar(64)",
+          "nullable": true
+        },
+        "cancelled_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "chunk_size": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "completed_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "declared_mime_type": {
+          "type": "varchar(150)",
+          "nullable": true
+        },
+        "detected_mime_type": {
+          "type": "varchar(150)",
+          "nullable": true
+        },
+        "disk": {
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        "error_message": {
+          "type": "text",
+          "nullable": true
+        },
+        "expected_checksum": {
+          "type": "varchar(64)",
+          "nullable": true
+        },
+        "expires_at": {
+          "type": "timestamp",
+          "nullable": false
+        },
+        "final_path": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "original_name": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "status": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "submission_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "temporary_directory": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "total_chunks": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "total_size": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "upload_type": {
+          "type": "varchar(30)",
+          "nullable": false
+        },
+        "uploaded_chunks": {
+          "type": "int unsigned",
+          "nullable": false
+        },
+        "user_id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "uuid": {
+          "type": "char(36)",
+          "nullable": false
+        }
+      },
+      "foreign_keys": [
+        {
+          "column": "submission_id",
+          "ref_table": "teaching_supervision_submissions",
+          "ref_column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "column": "user_id",
+          "ref_table": "users",
+          "ref_column": "id",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    "users": {
+      "columns": {
+        "created_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "email": {
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        "email_verified_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "id": {
+          "type": "bigint unsigned",
+          "nullable": false
+        },
+        "name": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "password": {
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        "remember_token": {
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "username": {
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      },
+      "foreign_keys": []
+    }
+  }
+}
