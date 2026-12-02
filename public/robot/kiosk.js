@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const root=$('kiosk'), dialog=$('dialog'), input=$('question'), send=$('send'), mic=$('mic'), speak=$('speak'), auto=$('auto-speak'), status=$('voice-status'), conversation=$('conversation'), consent=$('mic-consent');
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition, synth=window.speechSynthesis;
-  const greeting='สวัสดีครับ ยินดีต้อนรับสู่ Smart Care Robot สอบถามข้อมูลวิทยาลัยได้เลยครับ';
+  const greeting=root.dataset.greeting||'สวัสดีครับ ยินดีต้อนรับสู่ Smart Care Robot สอบถามข้อมูลวิทยาลัยได้เลยครับ';
   let pending=null, recognition=null, utterance=null, last='', idle=null, resumeTimer=null, voiceTimer=null, generation=0, context=null, active=false;
   function bubble(text,kind='robot'){const p=document.createElement('p');p.className='bubble '+kind;p.textContent=text;dialog.append(p);dialog.scrollTop=dialog.scrollHeight;return p;}
   function touch(){clearTimeout(idle);idle=setTimeout(reset,120000);}

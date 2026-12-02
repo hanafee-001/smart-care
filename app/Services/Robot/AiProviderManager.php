@@ -11,6 +11,7 @@ final class AiProviderManager
         'openai'=>'https://api.openai.com/v1',
         'gemini'=>'https://generativelanguage.googleapis.com/v1beta/openai',
         'groq'=>'https://api.groq.com/openai/v1',
+        'deepseek'=>'https://api.deepseek.com/v1',
         'openrouter'=>'https://openrouter.ai/api/v1',
         'ollama'=>'http://127.0.0.1:11434/v1',
     ];
@@ -46,7 +47,7 @@ final class AiProviderManager
             }
             if(!$r->successful()){
                 $code=$r->json('error.code');
-                $safe=in_array($code,['credit_balance_exhausted','insufficient_quota','rate_limit_exceeded','model_not_found','invalid_api_key'],true)?$code:'provider_error';
+                $safe=in_array($code,['credit_balance_exhausted','insufficient_quota','rate_limit_exceeded','model_not_found','invalid_api_key'],true)?$code:($r->status()===402?'credit_balance_exhausted':'provider_error');
                 return ['status'=>$r->status(),'code'=>$safe];
             }
             return ['status'=>$r->status(),'data'=>$r->json()];
@@ -63,7 +64,7 @@ final class AiProviderManager
             if(++$attempts>2)break;
             $r=$this->request($p,'chat/completions',$payload);
             if(isset($r['data']['choices'][0]['message'])&&is_array($r['data']['choices'][0]['message']))return ['data'=>$r['data'],'provider'=>$p['provider'],'model'=>is_string($r['data']['model']??null)?mb_substr($r['data']['model'],0,160):null];
-            if(in_array($r['status'],[401,403,404,429,500,502,503,504,0],true))Cache::put($cacheKey,true,now()->addSeconds(in_array($r['code']??'',['credit_balance_exhausted','insufficient_quota'],true)?300:30));
+            if(in_array($r['status'],[401,402,403,404,429,500,502,503,504,0],true))Cache::put($cacheKey,true,now()->addSeconds(in_array($r['code']??'',['credit_balance_exhausted','insufficient_quota'],true)?300:30));
         }
         return null;
     }

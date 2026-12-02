@@ -29,11 +29,10 @@ export const userSidebarMenu = [
             },
             {
                 label: "ผู้ช่วยอัจฉริยะ",
-                href: "/robot/kiosk",
+                href: "/ai-assistant",
                 icon: IconBot,
                 color: "text-violet-600",
                 permission: null,
-                external: true,
             },
             {
                 label: "การแจ้งเตือน",

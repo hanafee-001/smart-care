@@ -7,7 +7,7 @@ const fresh=()=>({name:'',provider:'gemini',model:'',api_key:'',enabled:false,na
 const btn='inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium disabled:opacity-50';
 const field='mt-2 block min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-100';
 const label='block text-sm font-semibold text-slate-800';
-const providers={openai:'OpenAI',gemini:'Google Gemini',groq:'Groq',openrouter:'OpenRouter',ollama:'Ollama'};
+const providers={openai:'OpenAI',gemini:'Google Gemini',groq:'Groq',deepseek:'DeepSeek',openrouter:'OpenRouter',ollama:'Ollama'};
 function Toggle({checked,onChange,title,description,disabled}){
  return <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-3">
   <input type="checkbox" className="peer sr-only" checked={checked} onChange={e=>onChange(e.target.checked)} disabled={disabled}/>

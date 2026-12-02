@@ -177,4 +177,21 @@ final class RobotAiLabTest extends TestCase
         $this->providerFixture();$u=$this->actor();$u->givePermissionTo(Permission::findOrCreate('robot.ai-providers.manage','web'));$this->actingAs($u);
         $this->postJson('/admin/robot/ai-providers',['name'=>'Fixture','provider'=>'http://localhost','model'=>'fixture','api_key'=>'fixture-secret','enabled'=>true,'native_tools'=>true,'priority'=>1])->assertStatus(422);Http::assertNothingSent();
     }
+    public function test_deepseek_provider_save_and_402_fallback_cooldown():void
+    {
+        $this->providerFixture();$this->item();$u=$this->actor();$u->givePermissionTo(Permission::findOrCreate('robot.ai-providers.manage','web'));$this->actingAs($u);
+        $this->postJson('/admin/robot/ai-providers',['name'=>'DeepSeek Primary','provider'=>'deepseek','model'=>'deepseek-chat','api_key'=>'fixture-deepseek','enabled'=>true,'native_tools'=>false,'priority'=>1])->assertOk();
+        $this->providerRow('groq',2);
+        Http::fake(['api.deepseek.com/*'=>Http::response(['error'=>['message'=>'Insufficient Balance']],402),'api.groq.com/*'=>Http::response(['model'=>'groq-fallback','choices'=>[['message'=>['content'=>'สมัครที่งานทะเบียน']]]])]);
+        $ai=app(RobotAiService::class);$r=$ai->answer('การสมัครนักศึกษาใหม่',true);$this->assertSame('groq',$r['summary_provider']);$this->assertSame('groq-fallback',$r['summary_model']);
+        $ai->answer('การสมัครนักศึกษาใหม่',true);Http::assertSentCount(3);
+        $this->assertSame([402,200,200],Http::recorded()->map(fn($pair)=>$pair[1]->status())->all());
+    }
+    public function test_greeting_uses_external_ai_in_authorized_lab():void
+    {
+        $this->providerFixture();$this->providerRow('groq',1);
+        Http::fake(['api.groq.com/*'=>Http::response(['model'=>'groq-chat','choices'=>[['message'=>['content'=>"### สวัสดีครับ\n**ยินดีให้บริการ**\n* ตรวจกลุ่มเสี่ยง\n* ดูตารางสอน"]]]])]);
+        $r=$this->actingAs($this->actor())->postJson('/admin/robot/ai-lab/ask',['question'=>'สวัสดีครับ ช่วยอะไรได้บ้าง','external'=>true]);
+        $r->assertOk()->assertJsonPath('mode','llm_chat')->assertJsonPath('summary_provider','groq')->assertJsonPath('answer',"สวัสดีครับ\nยินดีให้บริการ\n• ตรวจกลุ่มเสี่ยง\n• ดูตารางสอน");
+    }
 }

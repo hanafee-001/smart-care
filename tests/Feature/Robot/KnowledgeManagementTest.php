@@ -33,4 +33,32 @@ class KnowledgeManagementTest extends TestCase {
     public function test_text_import_creates_internal_draft(): void {$this->actingAs($this->actor());$file=UploadedFile::fake()->createWithContent('fixture.txt','Imported fixture text');$this->post(self::URL.'/import',['file'=>$file])->assertRedirect();$this->assertDatabaseHas('robot_knowledge_items',['status'=>'draft','visibility'=>'internal','answer'=>'Imported fixture text']);}
     public function test_media_private_and_draft_delete(): void {Storage::fake('local');$this->actingAs($this->actor());$id=$this->draft();$this->post(self::URL.'/'.$id.'/media',['revision'=>1,'file'=>UploadedFile::fake()->createWithContent('fixture.txt','Private fixture')])->assertRedirect();$path=DB::table('robot_knowledge_items')->where('id',$id)->value('media_path');Storage::disk('local')->assertExists($path);$this->get(self::URL.'/'.$id.'/media')->assertOk();$this->getJson('/api/robot/knowledge')->assertOk()->assertJsonCount(0,'data');$this->deleteJson(self::URL.'/'.$id,['revision'=>2])->assertRedirect();Storage::disk('local')->assertMissing($path);}
     public function test_export_neutralizes_formula(): void {$this->actingAs($this->actor());$this->draft(['title'=>'=1+1']);$r=$this->get(self::URL.'/export')->assertOk();$this->assertStringContainsString("'=1+1",$r->streamedContent());}
+    public function test_bulk_store_creates_multiple_drafts(): void {
+        $this->actingAs($this->actor());
+        $this->postJson(self::URL.'/bulk',['items'=>[$this->data(['title'=>'Bulk A']),$this->data(['title'=>'Bulk B','visibility'=>'internal'])]])->assertRedirect();
+        $this->assertDatabaseHas('robot_knowledge_items',['title'=>'Bulk A','status'=>'draft']);
+        $this->assertDatabaseHas('robot_knowledge_items',['title'=>'Bulk B','status'=>'draft','visibility'=>'internal']);
+    }
+    public function test_csv_multirow_and_multi_file_import_and_template(): void {
+        $this->actingAs($this->actor());
+        $this->get(self::URL.'/template')->assertOk();
+        $csv=UploadedFile::fake()->createWithContent('faq.csv',"kind,title,question,answer,category,tags,visibility\nfaq,หัวข้อที่ 1,ถาม 1,ตอบ 1,ทั่วไป,tag1,public\narticle,หัวข้อที่ 2,ถาม 2,ตอบ 2,ทั่วไป,tag2,internal\n");
+        $txt=UploadedFile::fake()->createWithContent('note.txt','เนื้อหาจากไฟล์ข้อความ');
+        $this->post(self::URL.'/import',['files'=>[$csv,$txt]])->assertRedirect();
+        $this->assertDatabaseHas('robot_knowledge_items',['title'=>'หัวข้อที่ 1','answer'=>'ตอบ 1','status'=>'draft','visibility'=>'public']);
+        $this->assertDatabaseHas('robot_knowledge_items',['title'=>'หัวข้อที่ 2','answer'=>'ตอบ 2','status'=>'draft','visibility'=>'internal']);
+        $this->assertDatabaseHas('robot_knowledge_items',['title'=>'note','answer'=>'เนื้อหาจากไฟล์ข้อความ','status'=>'draft','visibility'=>'internal']);
+    }
+    public function test_bulk_visibility_review_and_publish_all(): void {
+        $this->actingAs($this->actor());
+        $id1=$this->draft(['title'=>'Item 1','visibility'=>'internal']);
+        $id2=$this->draft(['title'=>'Item 2','visibility'=>'internal']);
+        $this->postJson(self::URL.'/bulk-action',['action'=>'set_public','apply_all'=>true])->assertRedirect();
+        $this->assertDatabaseHas('robot_knowledge_items',['id'=>$id1,'visibility'=>'public','status'=>'draft']);
+        $this->assertDatabaseHas('robot_knowledge_items',['id'=>$id2,'visibility'=>'public','status'=>'draft']);
+        $this->postJson(self::URL.'/bulk-action',['action'=>'review','ids'=>[$id1,$id2]])->assertRedirect();
+        $this->postJson(self::URL.'/bulk-action',['action'=>'publish','apply_all'=>true])->assertRedirect();
+        $this->assertDatabaseHas('robot_knowledge_items',['id'=>$id1,'status'=>'published']);
+        $this->assertDatabaseHas('robot_knowledge_items',['id'=>$id2,'status'=>'published']);
+    }
 }

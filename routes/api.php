@@ -11,6 +11,7 @@ use App\Http\Controllers\Spa\MorningAssemblyController;
 use App\Http\Controllers\Spa\MorningAssemblyReportController;
 use App\Http\Controllers\Spa\NotificationController;
 use App\Http\Controllers\Spa\PushSubscriptionController;
+use App\Http\Controllers\Spa\RobotAssistantController;
 use App\Http\Controllers\Spa\TeacherAttendanceReportController;
 use App\Http\Controllers\Spa\TeacherClassScheduleController;
 use App\Http\Controllers\Spa\TeacherEnrollmentController;
@@ -67,6 +68,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('spa.dashboard.index');
+
+    Route::prefix('robot/assistant')->name('spa.robot.assistant.')->group(function () {
+        Route::get('/status', [RobotAssistantController::class, 'status'])->name('status');
+        Route::post('/ask', [RobotAssistantController::class, 'ask'])->middleware('throttle:20,1')->name('ask');
+    });
 
     Route::prefix('push')->name('push.')->group(function () {
         Route::get('/public-key', [PushSubscriptionController::class, 'publicKey'])->name('public-key');

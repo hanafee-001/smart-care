@@ -6,7 +6,10 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('robot/knowledge')->name('robot.knowledge.')->middleware(['role:programmer|admin', 'permission:robot.knowledge.view'])->group(function () {
     Route::get('/', [KnowledgeController::class, 'index'])->name('index');
     Route::get('/export', [KnowledgeController::class, 'export'])->middleware('permission:robot.knowledge.manage')->name('export');
+    Route::get('/template', [KnowledgeController::class, 'template'])->middleware('permission:robot.knowledge.manage')->name('template');
     Route::post('/', [KnowledgeController::class, 'store'])->middleware('permission:robot.knowledge.manage')->name('store');
+    Route::post('/bulk', [KnowledgeController::class, 'storeBulk'])->middleware('permission:robot.knowledge.manage')->name('store-bulk');
+    Route::post('/bulk-action', [KnowledgeController::class, 'bulkAction'])->name('bulk-action');
     Route::post('/import', [KnowledgeController::class, 'import'])->middleware('permission:robot.knowledge.manage')->name('import');
     Route::put('/{id}', [KnowledgeController::class, 'update'])->whereNumber('id')->middleware('permission:robot.knowledge.manage')->name('update');
     Route::post('/{id}/media', [KnowledgeController::class, 'media'])->whereNumber('id')->middleware('permission:robot.knowledge.manage')->name('media');

@@ -29,6 +29,7 @@ import GuardianAttendanceIndex from "./pages/guardian/attendance/Index";
 import MorningAssemblyIndex from "./pages/morning-assembly/Index";
 import TeachingSupervisionIndex from "./pages/teaching-supervision/Index";
 import EvaluatorAssignmentsPage from "./pages/teaching-supervision/evaluator/EvaluatorAssignmentsPage";
+import AiAssistantIndex from "./pages/ai-assistant/Index";
 
 export default function Router() {
     return (
@@ -73,6 +74,11 @@ export default function Router() {
                     <Route
                         path="/notifications"
                         element={<NotificationsIndex />}
+                    />
+
+                    <Route
+                        path="/ai-assistant"
+                        element={<AiAssistantIndex />}
                     />
 
                     <Route

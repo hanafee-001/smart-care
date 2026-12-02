@@ -64,4 +64,10 @@ final class RobotKioskTest extends TestCase
         $this->item();for($i=0;$i<12;$i++)$this->postJson('/robot/kiosk/ask',['question'=>'การสมัครนักศึกษาใหม่'])->assertOk();
         $this->postJson('/robot/kiosk/ask',['question'=>'การสมัครนักศึกษาใหม่'])->assertStatus(429);
     }
+    public function test_kiosk_separates_guest_and_authenticated_assistant_endpoints(): void
+    {
+        $this->postJson('/robot/kiosk/assistant/ask',['question'=>'สวัสดีครับ'])->assertUnauthorized();
+        $this->get('/robot/kiosk')->assertOk()->assertSee('data-role="guest"', false)->assertSee('data-ask="/robot/kiosk/ask"', false);
+        $this->actingAs($this->actor())->get('/robot/kiosk')->assertOk()->assertSee('data-role="admin"', false)->assertSee('data-ask="/robot/kiosk/assistant/ask"', false);
+    }
 }
